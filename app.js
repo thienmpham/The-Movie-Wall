@@ -9,7 +9,7 @@ async function getData() {
     }
 
     let data = await serverResponse.json();
-    console.log(data);
+
     return data;
   } catch (error) {
     console.error(error.message);
@@ -24,7 +24,10 @@ async function insertDataToHTML(target) {
   if (typeof data === "object") {
     dataArray.push(iterateArray(data, "title"));
     // iterate through dataArray
-    for (let i = 0; i < dataArray.length; i++) {}
+    dataArray = dataArray.flat(2);
+    for (let i = 0; i < dataArray.length; i++) {
+      createElement(container, "card", dataArray[i]);
+    }
   }
 }
 insertDataToHTML("#body");
@@ -35,7 +38,10 @@ function iterateArray(dataArray, detail) {
     data.map((nested) => nested[detail]),
   );
 }
-function createElement(container) {
+
+function createElement(container, className, text) {
   let div = document.createElement("div");
+  div.className = className;
+  div.textContent = text;
   container.append(div);
 }
