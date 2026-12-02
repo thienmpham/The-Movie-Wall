@@ -41,7 +41,9 @@ function iterateArray(dataArray, detail) {
 
 function createElement(container, className, text) {
   let div = document.createElement("div");
+  let span = document.createElement("span");
   div.className = className;
-  div.textContent = text;
+  span.textContent = text;
+  div.append(span);
   container.append(div);
 }

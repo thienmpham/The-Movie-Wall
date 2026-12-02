@@ -6,6 +6,7 @@
 
 body {
   margin: var(--margin);
+  height: 100vh;
 }
 
 .main {
@@ -17,6 +18,7 @@ body {
     "body panel";
   min-height: 100vh;
   gap: 2rem;
+  height: 100%;
 }
 
 #hero {
@@ -27,6 +29,7 @@ body {
 #body {
   background-color: var(--bg);
   grid-area: body;
+  overflow: scroll;
 }
 
 #panel {
@@ -35,15 +38,19 @@ body {
 }
 
 #body {
-  display: flex;
-  flex-wrap: wrap;
+  padding: var(--padding);
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 120px), 1fr));
+  gap: var(--padding);
+  grid-auto-rows: minmax(200px, auto);
+
+  /* flex-wrap: wrap; */
 }
 .card {
-  width: 220px;
   background: #1e1e2a;
   color: #f2f2f2;
-  border-radius: 12px;
+  border-radius: 5px;
   overflow: hidden; /* clips the image to the rounded corners */
-
   padding: var(--padding);
 }
