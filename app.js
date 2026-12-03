@@ -16,13 +16,13 @@ async function getData() {
   }
 }
 
-async function insertDataToHTML(target) {
+async function insertDataToHTML(target, detail) {
   let data = await getData();
   let container = document.querySelector(target);
   let dataArray = [];
 
   if (typeof data === "object") {
-    dataArray.push(iterateArray(data, "title"));
+    dataArray = iterateArray(data, detail);
     // iterate through dataArray
     dataArray = dataArray.flat(2);
     for (let i = 0; i < dataArray.length; i++) {
@@ -30,7 +30,7 @@ async function insertDataToHTML(target) {
     }
   }
 }
-insertDataToHTML("#body");
+insertDataToHTML("#body", "title");
 
 function iterateArray(dataArray, detail) {
   return dataArray.map((data) =>
