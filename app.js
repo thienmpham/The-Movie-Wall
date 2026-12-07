@@ -16,7 +16,7 @@ async function getData() {
   }
 }
 
-async function insertDataToHTML(target, detail) {
+async function renderCard(target, detail) {
   let data = await getData();
   let container = document.querySelector(target);
   let dataArray = [];
@@ -24,26 +24,46 @@ async function insertDataToHTML(target, detail) {
   if (typeof data === "object") {
     dataArray = iterateArray(data, detail);
     // iterate through dataArray
+
     dataArray = dataArray.flat(2);
     for (let i = 0; i < dataArray.length; i++) {
       createElement(container, "card", dataArray[i]);
     }
   }
 }
-insertDataToHTML("#body", "title");
+renderCard("#body", "title");
 
 function iterateArray(dataArray, detail) {
-  return dataArray.map((data) =>
-    //iterates through nested array
-    data.map((nested) => nested[detail]),
-  );
+  if (ifNested(dataArray) == true) {
+    return dataArray.map((data) =>
+      //iterates through nested array
+      data.map((nested) => nested[detail]),
+    );
+  } else {
+    dataArray.map((data) => {
+      return data;
+    });
+  }
+}
+function ifNested(array) {
+  return array.some(Array.isArray);
 }
 
-function createElement(container, className, text) {
+function createElement(container, className, data) {
   let div = document.createElement("div");
   let span = document.createElement("span");
+
   div.className = className;
-  span.textContent = text;
+  span.textContent = data;
   div.append(span);
   container.append(div);
+}
+
+function createImg(container, className, data) {
+  let div = document.createElement("div");
+  let img = document.createElement("img");
+
+  div.className = className;
+
+  div.append(img);
 }
