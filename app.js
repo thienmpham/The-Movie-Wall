@@ -16,7 +16,7 @@ async function getData() {
   }
 }
 
-async function renderCard(target, detail) {
+async function renderCard(target, { detail } = {}) {
   let data = await getData();
   let container = document.querySelector(target);
   let dataArray = [];
@@ -28,6 +28,7 @@ async function renderCard(target, detail) {
     dataArray = dataArray.flat(2);
     for (let i = 0; i < dataArray.length; i++) {
       createElement(container, "card", dataArray[i]);
+      createImg(container, "card", dataArray[i]);
     }
   }
 }
@@ -60,10 +61,9 @@ function createElement(container, className, data) {
 }
 
 function createImg(container, className, data) {
-  let div = document.createElement("div");
   let img = document.createElement("img");
 
   div.className = className;
-
+  img.src = `${data}`;
   div.append(img);
 }
