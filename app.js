@@ -16,25 +16,27 @@ async function getData() {
   }
 }
 
-async function renderCard(target, { detail } = {}) {
+async function renderCard(target, detail) {
   let data = await getData();
   let container = document.querySelector(target);
   let dataArray = [];
 
   if (typeof data === "object") {
-    dataArray = iterateArray(data, detail);
+    dataArray = iterateArray(data, { detail: detail });
     // iterate through dataArray
 
     dataArray = dataArray.flat(2);
     for (let i = 0; i < dataArray.length; i++) {
       createElement(container, "card", dataArray[i]);
+
+      // wait until of divs are created
       createImg(container, "card", dataArray[i]);
     }
   }
 }
 renderCard("#body", "title");
 
-function iterateArray(dataArray, detail) {
+function iterateArray(dataArray, { detail } = {}) {
   if (ifNested(dataArray) == true) {
     return dataArray.map((data) =>
       //iterates through nested array
@@ -66,4 +68,14 @@ function createImg(container, className, data) {
   div.className = className;
   img.src = `${data}`;
   div.append(img);
+}
+
+function loopArray(arr, func) {
+  if (ifNested(arr) == true) {
+    return arr.map((data) => data.map((nested) => nested[detail]));
+  } else {
+    arr.map((data) => {
+      return data;
+    });
+  }
 }
