@@ -28,10 +28,8 @@ async function renderCard(target, detail) {
     dataArray = dataArray.flat(2);
     for (let i = 0; i < dataArray.length; i++) {
       createElement(container, "card", dataArray[i]);
-
-      // wait until of divs are created
-      createImg(container, "card", dataArray[i]);
     }
+    createImg({ container: container, className: "card", data: dataArray });
   }
 }
 renderCard("#body", "title");
@@ -62,9 +60,10 @@ function createElement(container, className, data) {
   container.append(div);
 }
 
-function createImg(container, className, data) {
+function createImg({ container, className, data } = {}) {
   let img = document.createElement("img");
-
+  let div = document.querySelectorAll("card");
+  loopArray(data, createImg);
   div.className = className;
   img.src = `${data}`;
   div.append(img);
@@ -75,6 +74,8 @@ function loopArray(arr, func) {
     return arr.map((data) => data.map((nested) => nested[detail]));
   } else {
     arr.map((data) => {
+      let callFunc = func;
+      callFunc();
       return data;
     });
   }
