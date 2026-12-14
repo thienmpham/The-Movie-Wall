@@ -62,8 +62,8 @@ function createElement(container, className, data) {
 
 function createImg({ container, className, data } = {}) {
   let img = document.createElement("img");
-  let div = document.querySelectorAll("card");
-  loopArray(data, createImg);
+  let divArray = Array.from(document.querySelectorAll(`.${className}`));
+  let div = iterateArray(divArray);
   div.className = className;
   img.src = `${data}`;
   div.append(img);
