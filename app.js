@@ -26,10 +26,23 @@ async function renderCard(target, detail) {
     // iterate through dataArray
 
     dataArray = dataArray.flat(2);
+
     for (let i = 0; i < dataArray.length; i++) {
       createElement(container, "card", dataArray[i]);
     }
-    createImg({ container: container, className: "card", data: dataArray });
+
+    let divArray = Array.from(document.querySelectorAll(".card"));
+
+    // for (let i = 0; i < dataArray.length; i++) {
+    //   divArray.forEach((div) => {
+    //     createImg({
+    //       container: container,
+    //       className: "card",
+    //       data: this.dataArray,
+    //       div: div,
+    //     });
+    //   });
+    // }
   }
 }
 renderCard("#body", "title");
@@ -51,8 +64,8 @@ function ifNested(array) {
 }
 
 function createElement(container, className, data) {
-  let div = document.createElement("div");
   let span = document.createElement("span");
+  let div = document.createElement("div");
 
   div.className = className;
   span.textContent = data;
@@ -60,23 +73,9 @@ function createElement(container, className, data) {
   container.append(div);
 }
 
-function createImg({ container, className, data } = {}) {
+function createImg({ container, data, div } = {}) {
   let img = document.createElement("img");
-  let divArray = Array.from(document.querySelectorAll(`.${className}`));
-  let div = iterateArray(divArray);
-  div.className = className;
+
   img.src = `${data}`;
   div.append(img);
-}
-
-function loopArray(arr, func) {
-  if (ifNested(arr) == true) {
-    return arr.map((data) => data.map((nested) => nested[detail]));
-  } else {
-    arr.map((data) => {
-      let callFunc = func;
-      callFunc();
-      return data;
-    });
-  }
 }
