@@ -16,7 +16,7 @@ async function getData() {
   }
 }
 
-async function renderCard(target, detail) {
+async function renderCard(target, detail, { className: className }) {
   let data = await getData();
   let container = document.querySelector(target);
   let dataArray = [];
@@ -26,26 +26,24 @@ async function renderCard(target, detail) {
     // iterate through dataArray
 
     dataArray = dataArray.flat(2);
+    dataArray.forEach((item) => {
+      createElement(container, className, item);
 
-    for (let i = 0; i < dataArray.length; i++) {
-      createElement(container, "card", dataArray[i]);
-    }
+      let divArray = Array.from(document.querySelectorAll(".card"));
 
-    let divArray = Array.from(document.querySelectorAll(".card"));
-
-    // for (let i = 0; i < dataArray.length; i++) {
-    //   divArray.forEach((div) => {
-    //     createImg({
-    //       container: container,
-    //       className: "card",
-    //       data: this.dataArray,
-    //       div: div,
-    //     });
-    //   });
-    // }
+      divArray.forEach((div) => {
+        createImg({ data: item, div: div });
+      });
+    });
   }
+  // get all divs
+  // for each div add the img
+  // divArray.forEach((div => {
+
+  // })
 }
-renderCard("#body", "title");
+
+renderCard("#body", "title", { className: "card" });
 
 function iterateArray(dataArray, { detail } = {}) {
   if (ifNested(dataArray) == true) {
@@ -73,7 +71,7 @@ function createElement(container, className, data) {
   container.append(div);
 }
 
-function createImg({ container, data, div } = {}) {
+function createImg({ container: container, data: data, div: div } = {}) {
   let img = document.createElement("img");
 
   img.src = `${data}`;
