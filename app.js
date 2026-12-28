@@ -23,24 +23,22 @@ async function renderCard(target, detail, { className: className }) {
 
   if (typeof data === "object") {
     dataArray = iterateArray(data, { detail: detail });
-    // iterate through dataArray
-
     dataArray = dataArray.flat(2);
-    dataArray.forEach((item) => {
-      createElement(container, className, item);
+    for (let i = 0; i < dataArray.length; i++) {
+      createElement(container, className, dataArray[i]);
+      // let divArray = Array.from(document.querySelectorAll(".card"));
 
-      let divArray = Array.from(document.querySelectorAll(".card"));
+      // for (let i = 0; i < divArray.length; i++) {
+      //   createImg({ data: dataArray[i], div: divArray[i] });
+      // }
+    }
 
-      divArray.forEach((div) => {
-        createImg({ data: item, div: div });
-      });
-    });
+    let divArray = Array.from(document.querySelectorAll(".card"));
+
+    for (let i = 0; i < divArray.length; i++) {
+      createImg({ data: dataArray[i], div: divArray[i] });
+    }
   }
-  // get all divs
-  // for each div add the img
-  // divArray.forEach((div => {
-
-  // })
 }
 
 renderCard("#body", "title", { className: "card" });
