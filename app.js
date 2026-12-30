@@ -33,7 +33,7 @@ async function renderCard(target, detail, { className: className }) {
       // }
     }
 
-    let divArray = Array.from(document.querySelectorAll(".card"));
+    let divArray = Array.from(document.querySelectorAll(className));
 
     for (let i = 0; i < divArray.length; i++) {
       createImg({ data: dataArray[i], div: divArray[i] });
