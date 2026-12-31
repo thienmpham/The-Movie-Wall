@@ -21,20 +21,19 @@ async function renderCard(target, detail, { className: className }) {
   let container = document.querySelector(target);
   let dataArray = [];
 
-  if (typeof data === "object") {
-    dataArray = iterateArray(data, { detail: detail });
+  if (detail == "title") {
+    dataArray = iterateArray(data, "title");
     dataArray = dataArray.flat(2);
     for (let i = 0; i < dataArray.length; i++) {
       createElement(container, className, dataArray[i]);
-      // let divArray = Array.from(document.querySelectorAll(".card"));
-
-      // for (let i = 0; i < divArray.length; i++) {
-      //   createImg({ data: dataArray[i], div: divArray[i] });
-      // }
     }
+  }
 
-    let divArray = Array.from(document.querySelectorAll(className));
+  if (detail == "poster_path") {
+    let divArray = Array.from(document.querySelectorAll(`.${className}`));
 
+    dataArray = iterateArray(data, "poster_path");
+    dataArray = dataArray.flat(2);
     for (let i = 0; i < divArray.length; i++) {
       createImg({ data: dataArray[i], div: divArray[i] });
     }
@@ -42,8 +41,9 @@ async function renderCard(target, detail, { className: className }) {
 }
 
 renderCard("#body", "title", { className: "card" });
+renderCard("#body", "poster_path", { className: "card" });
 
-function iterateArray(dataArray, { detail } = {}) {
+function iterateArray(dataArray, detail) {
   if (ifNested(dataArray) == true) {
     return dataArray.map((data) =>
       //iterates through nested array
